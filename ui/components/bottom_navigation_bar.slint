@@ -1,0 +1,42 @@
+import { IconButton } from "icon_button.slint";
+export component BottomNavigationBar inherits HorizontalLayout {
+    in property <int> selected-tab: 0;
+    in property <length> icon-size: 36px;
+
+    callback tab-selected(int);
+
+    alignment: space-evenly;
+
+    IconButton {
+        icon-source: root.selected-tab == 0
+            ? @image-url("../../assets/icons/house-fill.svg")
+            : @image-url("../../assets/icons/house.svg");
+
+        horizontal-stretch: 1;
+        icon-size: root.icon-size;
+
+        clicked => { root.tab-selected(0) }
+    }
+
+    IconButton {
+        icon-source: root.selected-tab == 1
+            ? @image-url("../../assets/icons/bookmark-simple-fill.svg")
+            : @image-url("../../assets/icons/bookmark-simple.svg");
+
+        horizontal-stretch: 1;
+        icon-size: root.icon-size;
+
+        clicked => { root.tab-selected(1) }
+    }
+
+    IconButton {
+        icon-source: root.selected-tab == 2
+            ? @image-url("../../assets/icons/user-circle-fill.svg")
+            : @image-url("../../assets/icons/user-circle.svg");
+
+        horizontal-stretch: 1;
+        icon-size: root.icon-size;
+
+        clicked => { root.tab-selected(2) }
+    }
+}

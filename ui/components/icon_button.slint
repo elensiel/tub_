@@ -1,0 +1,15 @@
+export component IconButton inherits TouchArea {
+    in property <image> icon-source;
+
+    in property <length> button-size: 48px;
+    in property <length> icon-size: 24px;
+
+    width: root.button-size;
+    height: root.button-size;
+
+    Image {
+        source: root.icon-source;
+        width: root.icon-size;
+        height: root.icon-size;
+    }
+}

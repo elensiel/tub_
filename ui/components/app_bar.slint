@@ -1,6 +1,7 @@
-import { HorizontalBox, Button } from "std-widgets.slint";
+import { IconButton } from "icon_button.slint";
+export component AppBar inherits HorizontalLayout {
+    padding: 8px;
 
-export component AppBar inherits HorizontalBox {
     Text {
         text: "tub_";
         font-size: 24px;
@@ -12,21 +13,11 @@ export component AppBar inherits HorizontalBox {
         horizontal-stretch: 1;
     }
 
-    TouchArea {
-        width: 40px;
-        height: 40px;
-
-        Image {
-            source: @image-url("../../assets/icons/search.svg");
-        }
+    IconButton {
+        icon-source: @image-url("../../assets/icons/search.svg");
     }
 
-    TouchArea {
-        width: 40px;
-        height: 40px;
-
-        Image {
-            source: @image-url("../../assets/icons/refresh-ccw.svg");
-        }
+    IconButton {
+        icon-source: @image-url("../../assets/icons/refresh-ccw.svg");
     }
 }

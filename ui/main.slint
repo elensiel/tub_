@@ -1,9 +1,25 @@
-import { VerticalBox } from "std-widgets.slint";
 import { AppBar } from "components/app_bar.slint";
-
+import { BottomNavigationBar } from "components/bottom_navigation_bar.slint";
 export component MainWindow inherits Window {
-    width: 720px;
-    height: 1612px;
+    in-out property <int> selected-tab: 0;
 
-    AppBar { }
+    VerticalLayout {
+        padding-left: root.safe-area-insets.left;
+        padding-right: root.safe-area-insets.right;
+
+        AppBar {
+            padding-top: root.safe-area-insets.top;
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+        }
+
+        BottomNavigationBar {
+            padding-bottom: root.safe-area-insets.bottom;
+            selected-tab: root.selected-tab;
+
+            tab-selected(tab) => { root.selected-tab = tab; }
+        }
+    }
 }
