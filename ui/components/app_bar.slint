@@ -1,0 +1,32 @@
+import { HorizontalBox, Button } from "std-widgets.slint";
+
+export component AppBar inherits HorizontalBox {
+    Text {
+        text: "tub_";
+        font-size: 24px;
+        font-weight: 700;
+        vertical-alignment: center;
+    }
+
+    Rectangle {
+        horizontal-stretch: 1;
+    }
+
+    TouchArea {
+        width: 40px;
+        height: 40px;
+
+        Image {
+            source: @image-url("../../assets/icons/search.svg");
+        }
+    }
+
+    TouchArea {
+        width: 40px;
+        height: 40px;
+
+        Image {
+            source: @image-url("../../assets/icons/refresh-ccw.svg");
+        }
+    }
+}

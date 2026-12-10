@@ -1,0 +1,51 @@
+# Rust build artifacts
+/target/
+
+# Rust generated files
+**/*.rs.bk
+*.pdb
+
+# Cargo lockfile
+# Keep Cargo.lock committed for application projects.
+# /Cargo.lock
+
+# Slint generated files
+**/generated/
+
+# Android build artifacts
+.gradle/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Android signing credentials
+*.jks
+*.keystore
+key.properties
+keystore.properties
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
