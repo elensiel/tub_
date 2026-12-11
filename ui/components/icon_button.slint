@@ -1,3 +1,5 @@
+import { Theme } from "../theme.slint";
+
 export component IconButton inherits TouchArea {
     in property <image> icon-source;
 
@@ -9,6 +11,8 @@ export component IconButton inherits TouchArea {
 
     Image {
         source: root.icon-source;
+        colorize: Theme.icon-color;
+
         width: root.icon-size;
         height: root.icon-size;
     }

@@ -1,3 +1,5 @@
+import { Theme } from "../theme.slint";
+
 export component VideoCard inherits Rectangle {
     in property <image> thumbnail;
     in property <string> title;
@@ -44,6 +46,7 @@ export component VideoCard inherits Rectangle {
 
             Image {
                 source: @image-url("../../assets/icons/dots-three-vertical.svg");
+                colorize: Theme.icon-color;
                 image-fit: contain;
             }
 

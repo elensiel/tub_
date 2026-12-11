@@ -1,0 +1,7 @@
+export global Theme {
+    in-out property <bool> dark-mode: true;
+
+    out property <brush> background-color: dark-mode ? #000 : #fff;
+    out property <brush> icon-color: dark-mode ? #fff : #000;
+    out property <brush> text-color: dark-mode ? #fff : #000;
+}

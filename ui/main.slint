@@ -1,9 +1,12 @@
 import { AppBar } from "components/app_bar.slint";
 import { BottomNavigationBar } from "components/bottom_navigation_bar.slint";
 import { HomeFeed } from "pages/home_feed.slint";
+import { Theme } from "theme.slint";
 
 export component MainWindow inherits Window {
     in-out property <int> selected-tab: 0;
+
+    background: Theme.background-color;
 
     VerticalLayout {
         padding-left: root.safe-area-insets.left;
