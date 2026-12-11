@@ -1,0 +1,163 @@
+import { VideoList } from "../components/video_list.slint";
+import { Theme } from "../theme.slint";
+
+export component SubscriptionsFeed inherits Rectangle {
+    in property <[{ thumbnail: image, title: string, channel_name: string, metadata: string }]> videos: [
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "Building a Lightweight YouTube Client in Rust",
+            channel_name: "Rust Development",
+            metadata: "125K views · 2 days ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "Understanding Slint UI Development",
+            channel_name: "Programming Tutorials",
+            metadata: "50K views · 5 hours ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "Building a Lightweight YouTube Client in Rust",
+            channel_name: "Rust Development",
+            metadata: "125K views · 2 days ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "Understanding Slint UI Development",
+            channel_name: "Programming Tutorials",
+            metadata: "50K views · 5 hours ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "How to Build a Complete Lightweight YouTube Client Using Rust and Slint for Android Devices with Limited Memory and Processing Power",
+            channel_name: "Rust Development",
+            metadata: "250K views · 1 week ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "Building a Lightweight YouTube Client in Rust",
+            channel_name: "Rust Development",
+            metadata: "125K views · 2 days ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "Understanding Slint UI Development",
+            channel_name: "Programming Tutorials",
+            metadata: "50K views · 5 hours ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "How to Build a Complete Lightweight YouTube Client Using Rust and Slint for Android Devices with Limited Memory and Processing Power",
+            channel_name: "Rust Development",
+            metadata: "250K views · 1 week ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "How to Build a Complete Lightweight YouTube Client Using Rust and Slint for Android Devices with Limited Memory and Processing Power",
+            channel_name: "Rust Development",
+            metadata: "250K views · 1 week ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "Building a Lightweight YouTube Client in Rust",
+            channel_name: "Rust Development",
+            metadata: "125K views · 2 days ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "Understanding Slint UI Development",
+            channel_name: "Programming Tutorials",
+            metadata: "50K views · 5 hours ago"
+        },
+        {
+            thumbnail: @image-url("../../assets/icons/image-broken.svg"),
+            title: "How to Build a Complete Lightweight YouTube Client Using Rust and Slint for Android Devices with Limited Memory and Processing Power",
+            channel_name: "Rust Development",
+            metadata: "250K views · 1 week ago"
+        },
+    ];
+
+    in-out property <int> selected-tab: 0;
+
+    VerticalLayout {
+        spacing: 8px;
+
+        HorizontalLayout {
+            height: 48px;
+
+            TouchArea {
+                horizontal-stretch: 1;
+
+                VerticalLayout {
+
+                    Text {
+                        text: "Videos";
+                        color: selected-tab == 0
+                            ? Theme.text-color
+                            : #888888;
+                        font-size: 14px;
+                        font-weight: selected-tab == 0 ? 600 : 400;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                        vertical-stretch: 1;
+                    }
+
+                    Rectangle {
+                        height: 2px;
+                        background: selected-tab == 0
+                            ? Theme.text-color
+                            : transparent;
+                    }
+                }
+
+                clicked => {
+                    selected-tab = 0;
+                }
+            }
+
+            TouchArea {
+                horizontal-stretch: 1;
+
+                VerticalLayout {
+
+                    Text {
+                        text: "Channels";
+                        color: selected-tab == 1
+                            ? Theme.text-color
+                            : #888888;
+                        font-size: 14px;
+                        font-weight: selected-tab == 1 ? 600 : 400;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                        vertical-stretch: 1;
+                    }
+
+                    Rectangle {
+                        height: 2px;
+                        background: selected-tab == 1
+                            ? Theme.text-color
+                            : transparent;
+                    }
+                }
+
+                clicked => {
+                    selected-tab = 1;
+                }
+            }
+        }
+
+        if selected-tab == 0: VideoList {
+            videos: root.videos;
+
+            video-selected(index) => {
+            // Handle selected video
+        }
+
+            video-options(index) => {
+            // Handle video options
+        }
+        }
+
+        if selected-tab == 1: Rectangle { }
+    }
+}

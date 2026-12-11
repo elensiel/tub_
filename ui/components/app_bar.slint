@@ -2,10 +2,12 @@ import { IconButton } from "icon_button.slint";
 import { Theme } from "../theme.slint";
 
 export component AppBar inherits HorizontalLayout {
+    in property <string> title;
+
     padding: 8px;
 
     Text {
-        text: "tub_";
+        text: root.title;
         color: Theme.text-color;
         font-size: 24px;
         font-weight: 700;

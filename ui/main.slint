@@ -1,7 +1,8 @@
 import { AppBar } from "components/app_bar.slint";
 import { BottomNavigationBar } from "components/bottom_navigation_bar.slint";
-import { HomeFeed } from "pages/home_feed.slint";
+import { HomeFeedPage } from "pages/home_feed_page.slint";
 import { Theme } from "theme.slint";
+import { SubscriptionsFeed } from "pages/subscriptions_page.slint";
 
 export component MainWindow inherits Window {
     in-out property <int> selected-tab: 0;
@@ -13,13 +14,16 @@ export component MainWindow inherits Window {
         padding-right: root.safe-area-insets.right;
 
         AppBar {
+            title: selected-tab == 1 ? "Subscriptions" : "tub_";
+
             padding-top: root.safe-area-insets.top;
         }
 
         Rectangle {
             horizontal-stretch: 1;
 
-            if (root.selected-tab == 0): HomeFeed { }
+            if (root.selected-tab == 0): HomeFeedPage { }
+            if (root.selected-tab == 1): SubscriptionsFeed { }
         }
 
         BottomNavigationBar {
