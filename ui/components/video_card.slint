@@ -1,0 +1,57 @@
+export component VideoCard inherits Rectangle {
+    in property <image> thumbnail;
+    in property <string> title;
+    in property <string> channel-name;
+    in property <string> metadata;
+
+    callback clicked();
+    callback options-clicked();
+
+    HorizontalLayout {
+        padding-right: 8px;
+        spacing: 12px;
+
+        Image {
+            source: root.thumbnail;
+            image-fit: contain;
+            width: 112px;
+            height: 63px;
+        }
+
+        VerticalLayout {
+            alignment: start;
+            spacing: 4px;
+
+            Text {
+                text: root.title;
+                font-weight: 600;
+                overflow: elide;
+            }
+
+            Text {
+                text: root.channel-name;
+                font-size: 12px;
+            }
+
+            Text {
+                text: root.metadata;
+                font-size: 11px;
+            }
+        }
+
+        TouchArea {
+            width: 36px;
+
+            Image {
+                source: @image-url("../../assets/icons/dots-three-vertical.svg");
+                image-fit: contain;
+            }
+
+            clicked => { root.options-clicked() }
+        }
+    }
+
+    TouchArea {
+        clicked => { root.clicked() }
+    }
+}
